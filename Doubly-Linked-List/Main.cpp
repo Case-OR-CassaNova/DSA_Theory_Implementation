@@ -19,4 +19,14 @@ int main()
 
     dll.reverseList();
     dll.printList();
+
+    dll.deleteNodeFromGivenPos(4);
+    dll.printList();
+    dll.deleteNodeFromHead();
+    dll.printList();
+    dll.deleteNodeFromTail();
+    dll.printList();
+
+    dll.updateNodeValue(7, 3);
+    dll.printList();
 }

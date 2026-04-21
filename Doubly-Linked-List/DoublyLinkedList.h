@@ -103,6 +103,117 @@ public:
         }
     }
 
+    void deleteNodeFromHead()
+    {
+
+        if (this->head == nullptr)
+        {
+
+            throw new runtime_error("Nothing To Delete.List Is Empty");
+        }
+
+        this->head = this->head->next;
+        this->head->prev = nullptr;
+        this->sizeOfLL--;
+        cout << "Node Deleted From Head" << endl;
+    }
+
+    void deleteNodeFromTail()
+    {
+
+        if (this->head == nullptr)
+        {
+
+            throw new runtime_error("Nothing To Delete.List Is Empty");
+        }
+
+        Node *temp = this->tail;
+
+        this->tail = this->tail->prev;
+        this->tail->next = nullptr;
+
+        this->sizeOfLL--;
+        cout << "Node Deleted From Tail" << endl;
+    }
+
+    void deleteNodeFromGivenPos(int pos)
+    {
+
+        if (this->head == nullptr)
+        {
+
+            throw new runtime_error("Nothing To Delete.List Is Empty");
+        }
+        else if (pos <= 0)
+        {
+
+            throw new runtime_error("Invalid Position");
+        }
+        else if (pos == 1)
+        {
+
+            deleteNodeFromHead();
+        }
+        else if (pos >= this->sizeOfLL)
+        {
+
+            deleteNodeFromTail();
+        }
+        else
+        {
+
+            Node *temp = this->head;
+
+            for (int i = 1; i < pos - 1; i++)
+            {
+
+                temp = temp->next;
+            }
+
+            Node *nextNode = temp->next->next;
+            temp->next = nextNode;
+            nextNode->prev = temp;
+
+            this->sizeOfLL--;
+            cout << "Node Deleted From Position " << pos << endl;
+        }
+    }
+
+    void updateNodeValue(int value, int pos)
+    {
+
+        if (this->head == nullptr)
+        {
+
+            throw runtime_error("Nothing To Update.List Is Empty");
+        }
+        else if (pos > this->sizeOfLL)
+        {
+
+            throw runtime_error("Nothing To Update.Position Doesnt Exist");
+        }
+        else if (pos <= 0)
+        {
+
+            throw new runtime_error("Invalid Position");
+        }
+
+        else
+        {
+            Node *temp = this->head;
+
+            for (int i = 1; i < pos; i++)
+            {
+
+                temp = temp->next;
+            }
+
+            temp->value = value;
+
+            cout << "Value Updated Successfully At Pos " << pos << endl;
+        }
+    }
+
     void printList()
     {
 

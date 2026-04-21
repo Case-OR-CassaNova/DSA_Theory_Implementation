@@ -2,6 +2,12 @@
 
 ### Node Class
 
+
+```
+Node.h
+
+```
+
 ```cpp
 #ifndef NODE_H
 #define NODE_H
@@ -30,6 +36,10 @@ public:
 ```
 
 ### DoublyLinkedList Class
+
+```
+DoublyLinkedList.h
+```
 
 ```cpp
 #ifndef DOUBLYLINKEDLIST_H
@@ -137,6 +147,117 @@ public:
         }
     }
 
+    void deleteNodeFromHead()
+    {
+
+        if (this->head == nullptr)
+        {
+
+            throw new runtime_error("Nothing To Delete.List Is Empty");
+        }
+
+        this->head = this->head->next;
+        this->head->prev = nullptr;
+        this->sizeOfLL--;
+        cout << "Node Deleted From Head" << endl;
+    }
+
+    void deleteNodeFromTail()
+    {
+
+        if (this->head == nullptr)
+        {
+
+            throw new runtime_error("Nothing To Delete.List Is Empty");
+        }
+
+        Node *temp = this->tail;
+
+        this->tail = this->tail->prev;
+        this->tail->next = nullptr;
+
+        this->sizeOfLL--;
+        cout << "Node Deleted From Tail" << endl;
+    }
+
+    void deleteNodeFromGivenPos(int pos)
+    {
+
+        if (this->head == nullptr)
+        {
+
+            throw new runtime_error("Nothing To Delete.List Is Empty");
+        }
+        else if (pos <= 0)
+        {
+
+            throw new runtime_error("Invalid Position");
+        }
+        else if (pos == 1)
+        {
+
+            deleteNodeFromHead();
+        }
+        else if (pos >= this->sizeOfLL)
+        {
+
+            deleteNodeFromTail();
+        }
+        else
+        {
+
+            Node *temp = this->head;
+
+            for (int i = 1; i < pos - 1; i++)
+            {
+
+                temp = temp->next;
+            }
+
+            Node *nextNode = temp->next->next;
+            temp->next = nextNode;
+            nextNode->prev = temp;
+
+            this->sizeOfLL--;
+            cout << "Node Deleted From Position " << pos << endl;
+        }
+    }
+
+    void updateNodeValue(int value, int pos)
+    {
+
+        if (this->head == nullptr)
+        {
+
+            throw runtime_error("Nothing To Update.List Is Empty");
+        }
+        else if (pos > this->sizeOfLL)
+        {
+
+            throw runtime_error("Nothing To Update.Position Doesnt Exist");
+        }
+        else if (pos <= 0)
+        {
+
+            throw new runtime_error("Invalid Position");
+        }
+
+        else
+        {
+            Node *temp = this->head;
+
+            for (int i = 1; i < pos; i++)
+            {
+
+                temp = temp->next;
+            }
+
+            temp->value = value;
+
+            cout << "Value Updated Successfully At Pos " << pos << endl;
+        }
+    }
+
     void printList()
     {
 
@@ -202,4 +323,49 @@ public:
 
 #endif
 
+
+```
+
+
+### Driver Code 
+
+
+```
+Main.cpp
+```
+
+
+```cpp
+#include <iostream>
+#include "DoublyLinkedList.h"
+using namespace std;
+
+int main()
+{
+
+    DoublyLinkedList dll;
+
+    dll.insertNodeAtTail(4);
+    dll.insertNodeAtHead(8);
+    dll.insertNodeAtHead(2);
+    dll.insertNodeAtTail(5);
+    dll.insertNodeAtTail(7);
+    dll.insertNodeAtTail(9);
+    dll.insertNodeAtGivenPos(6, 3);
+
+    dll.printList();
+
+    dll.reverseList();
+    dll.printList();
+
+    dll.deleteNodeFromGivenPos(4);
+    dll.printList();
+    dll.deleteNodeFromHead();
+    dll.printList();
+    dll.deleteNodeFromTail();
+    dll.printList();
+
+    dll.updateNodeValue(7, 3);
+    dll.printList();
+}
 ```
