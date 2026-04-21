@@ -2,8 +2,8 @@
 
 ## Topic Covered Till Now - 
 
-### Recursion
+- #### Recursion
 
-### Singly Linked List 
+- #### Singly Linked List 
 
-### Doubly Linked List
+- #### Doubly Linked List
